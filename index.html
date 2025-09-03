@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Malam Puncak & Jalan Sehat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ========== RESET & DASAR ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #fff;
+  overflow-x: hidden; /* biar ga geser horizontal */
+}
+
+
+/* Container Utama */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Gambar selalu fleksibel */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #6a0dad; /* contoh warna ungu */
+  color: white;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* HP Kecil (≤576px) */
+@media (max-width: 576px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    width: 95%;
+  }
+}
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Laptop Sedang (≤992px) */
+@media (max-width: 992px) {
+  .container {
+    padding: 15px;
+  }
+}
+
+/* Desktop Besar (≥1200px) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+    button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #004e92, #000428);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem ;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+
+/* Saat mouse diarahkan */
+button:hover {
+  background: linear-gradient(135deg, #005fc2, #001040);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+
+/* Saat ditekan */
+button:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+    :root{
+      --bg: #0b0f1a;
+      --bg-soft:#0f1526;
+      --fg:#E6F1FF;
+      --muted:#9EB4D9;
+      --primary:#7C3AED;
+      --accent:#22D3EE;
+      --success:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --card:#101935;
+      --glass: rgba(255,255,255,.06);
+      --ring: 0 0 40px rgba(34,211,238, .35), 0 0 80px rgba(124,58,237,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--fg);
+  background: radial-gradient(1200px 800px at 80% -20%, rgba(0, 0, 0, 0), transparent 60%), linear-gradient(180deg, #0b0e18 0%, #0b0e18 30%, #0b0e18 100%);
+  letter-spacing:.2px;
+  font-size: 1rem;
+}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding: 24px}
+
+    /* ===== Header / Nav ===== */
+    header{
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(8,12,24,.8), rgba(8,12,24,.35));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      min-height: 64px;
+      padding-top: 18px;
+      padding-bottom: 18px;
+    }
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+    }
+    .nav-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      /* Hapus background dan box-shadow agar transparan */
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.4px }
+    .nav a.btn{ padding:10px 14px; border-radius:12px; background:linear-gradient(90deg, rgba(34,211,238,.08), rgba(124,58,237,.08)); border:1px solid rgba(255,255,255,.08); transition:.2s ease; font-weight:600 }
+    .nav a.btn:hover{ transform: translateY(-1px); box-shadow: var(--ring) }
+
+    /* ===== Hero ===== */
+    .hero{ position:relative; overflow:hidden; }
+    .glow-orb{ position:absolute; filter: blur(80px); opacity:.45; border-radius:50% }
+    .orb-1{ width:380px; height:380px; background: var(--primary); top:-80px; right:-60px }
+    .orb-2{ width:300px; height:300px; background: var(--accent); bottom:-80px; left:-80px }
+    .hero .wrap{ padding: 64px 24px 40px }
+    .title{ font-size: clamp(28px, 4vw, 48px); font-weight:800; line-height:1.1; text-shadow: 0 0 18px rgba(124,58,237,.35), 0 0 28px rgba(34,211,238,.25) }
+    .subtitle{ color:var(--muted); margin-top:8px }
+    .cta{ margin-top:24px; display:flex; flex-wrap:wrap; gap:12px }
+    .btn-primary{ padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.1); background: linear-gradient(135deg, rgba(124,58,237,.25), rgba(34,211,238,.15)); box-shadow: var(--ring); font-weight:700 }
+    .btn-ghost{ padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background: rgba(255, 255, 255, 0.03); font-weight:600 }
+
+    /* ===== Section headings ===== */
+    .section{ padding: 42px 24px }
+    .section h2{ font-size: clamp(22px, 3vw, 32px); margin:0 0 8px; }
+    .section p.lead{ color:var(--muted); margin:0 0 18px }
+
+    /* ===== Glow Cards (Rundown showcase) ===== */
+    .cards{ display:grid; grid-template-columns: repeat( auto-fit, minmax(260px, 1fr) ); gap:16px }
+    .card{ position:relative; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding:18px; box-shadow: var(--shadow) }
+    .card:after{ content:""; position:absolute; inset:0; border-radius:18px; pointer-events:none; box-shadow: 0 0 0 1px rgba(124,58,237,.15), 0 0 25px rgba(124,58,237,.2) inset }
+    .badge{ display:inline-block; font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.15); background:rgba(124,58,237,.15); box-shadow: 0 0 25px rgba(124,58,237,.35); font-weight:700; letter-spacing:.3px }
+    .mono{ font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
+
+    /* ===== Horizontal Timeline ===== */
+    .timeline-wrap{ position:relative; overflow:auto hidden; padding-bottom:14px }
+    .timeline{ display:flex; gap:22px; scroll-snap-type: x mandatory; padding: 6px 2px 20px }
+    .t-item{ min-width: 300px; max-width: 340px; scroll-snap-align: start; position:relative; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:16px; box-shadow: var(--shadow); transition:.25s ease; }
+    .t-item:hover{ transform: translateY(-2px) }
+    .t-dot{ position:absolute; top:-12px; left:16px; width:22px; height:22px; border-radius:50%; background: radial-gradient(8px 8px at 40% 40%, var(--accent), transparent 60%); box-shadow: var(--ring) }
+    .t-time{ color:var(--muted); font-size:14px; margin-bottom:6px }
+    .t-title{ font-weight:800; margin:2px 0 6px }
+    .t-desc{ color:var(--muted); font-size:14px }
+    .t-tag{ margin-top:10px }
+
+    .timeline-rail{ position:absolute; left:0; right:0; top:0; height:2px; background: linear-gradient(90deg, rgba(124,58,237,.6), rgba(34,211,238,.6)); opacity:.6 }
+
+    /* ===== Panitia Galaxy ===== */
+    .galaxy{ position:relative; height: 520px; border-radius: 18px; background:
+      radial-gradient(800px 320px at 70% 0%, rgba(124,58,237,.18), transparent 60%),
+      radial-gradient(900px 360px at 20% 100%, rgba(34,211,238,.16), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      overflow:hidden;
+      max-width: 100%;
+    }
+    @media (max-width: 700px){
+      .galaxy{ height: 340px; }
+      .sun{ width:70px; height:70px; }
+      .planet{ width:18px; height:18px; }
+      .orbit{ border-width:1px; }
+    }
+    @media (max-width: 500px){
+      .container{ padding: 8px; }
+      .galaxy{ height: 220px; }
+      .sun{ width:40px; height:40px; }
+      .planet{ width:12px; height:12px; }
+    }
+
+    /* ===== Footer ===== */
+    footer{ color:var(--muted); padding: 28px 24px; text-align:center }
+
+    /* Ganti CSS divisi grid agar lebih sesuai tema */
+    .divisi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 32px;
+    }
+    .divisi-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      color: var(--fg);
+      transition: box-shadow .18s, border-color .18s, transform .18s;
+    }
+    .divisi-card:after {
+      content:"";
+      position:absolute; inset:0; border-radius:18px; pointer-events:none;
+      box-shadow: 0 0 0 1px rgba(124,58,237,.15), 0 0 25px rgba(124,58,237,.2) inset;
+    }
+    .divisi-card:hover, .divisi-card.active {
+      box-shadow: 0 0 32px var(--accent), 0 0 25px var(--primary) inset;
+      border-color: var(--accent);
+      transform: translateY(-2px) scale(1.01);
+    }
+    .divisi-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: .4px;
+    }
+    .divisi-desc {
+      font-size: 0.97rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .divisi-anggota {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    @media (max-width: 700px) {
+      .divisi-grid { gap: 12px; }
+      .divisi-card { padding: 12px 6px; font-size: 0.97rem; }
+      .divisi-title { font-size: 1rem; }
+    }
+
+    /* Accessibility / Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .orb-1,.orb-2{ display:none }
+    }
+
+    /* Tambahan CSS untuk sponsor marquee */
+    #sponsor-marquee img { border-radius:10px; background:#ffffff00; box-shadow:0 2px 12px rgba(0,0,0,.08);}
+    #sponsor-marquee { background:rgba(255,255,255,.04); border-radius:14px; border:1px solid rgba(255,255,255,.08); }
+
+    /* Tambahkan di bagian style */
+    a.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #004e9200, #00042800);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+a.btn-primary:hover {
+  background: linear-gradient(135deg, #005fc2, #001040);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+a.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* versi ghost */
+a.btn-ghost {
+  display: inline-block;
+  background: linear-gradient(135deg, #004e9200, #00042800);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+a.btn-ghost:hover {
+  background: #004e92;
+  color: #fff;
+  transform: translateY(-2px);
+}
+a.btn-ghost:active {
+  transform: scale(0.96);
+}
+/* --- kode CSS tombol agar bisa diklik di HP --- */
+.btn-primary, .btn-ghost {
+  position: relative;
+  z-index: 10;   /* biar gak ketiban elemen lain */
+  padding: 12px 24px;  /* area klik lebih besar */
+  display: inline-block;
+}
+
+
+
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 32px 12px 24px 12px;
+      background: linear-gradient(90deg, rgba(34,211,238,.08), rgba(124,58,237,.08));
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -2px 24px rgba(124,58,237,.08);
+      margin-top: 32px;
+    }
+    .footer-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .3px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 18px;
+      margin: 8px 0;
+    }
+    .footer-btn.soft {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, rgba(34,211,238,.13), rgba(124,58,237,.13));
+      color: var(--fg);
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 0 6px rgba(34,211,238,.10), 0 0 10px rgba(124,58,237,.10);
+      cursor: pointer;
+      transition: transform .18s, box-shadow .18s, background .18s;
+      outline: none;
+    }
+    .footer-btn.soft:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 2px var(--accent), 0 0 6px var(--primary);
+      background: linear-gradient(90deg, rgba(34,211,238,.18), rgba(124,58,237,.18));
+    }
+    .footer-btn.soft:hover {
+      transform: scale(1.04);
+      background: linear-gradient(90deg, rgba(34,211,238,.22), rgba(124,58,237,.22));
+    }
+    .footer-icon {
+      width: 22px; height: 22px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 2px var(--accent));
+    }
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-top: 6px;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .footer-social { gap: 8px; }
+      .footer-btn.soft { font-size: 0.93rem; padding: 8px 10px; }
+      .footer-icon { width: 18px; height: 18px; }
+    }
+
+    /* Tambahan CSS untuk Panitia Galaxy */
+    .pj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .pj-card {
+      background: linear-gradient(90deg, rgba(34,211,238,.09), rgba(124,58,237,.09));
+      border-radius: 14px;
+      padding: 14px 12px;
+      box-shadow: 0 2px 12px rgba(124,58,237,.07);
+      color: var(--fg);
+      font-size: 1rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .pj-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 1.07rem;
+    }
+    .pj-name {
+      color: var(--primary);
+      font-size: 0.97rem;
+    }
+    .pelaksana-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    /* Responsive font size untuk body dan judul */
+    body {
+      font-size: 1rem;
+    }
+    @media (max-width: 700px) {
+      body {
+        font-size: 0.97rem;
+      }
+      .title {
+        font-size: 1.3rem;
+      }
+      .section h2 {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Responsive padding dan grid */
+    @media (max-width: 700px) {
+      .container {
+        padding: 8px;
+      }
+      .section {
+        padding: 24px 8px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .divisi-grid, .pj-grid, .pelaksana-wrap {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        overflow-x: auto;
+      }
+    }
+
+    /* Responsive tombol dan footer */
+    @media (max-width: 500px) {
+      .cta {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-wrap {
+        padding: 18px 4px 12px 4px;
+        gap: 8px;
+      }
+      .footer-title {
+        font-size: 1rem;
+      }
+      .btn-primary, .btn-ghost, .footer-btn.soft {
+        padding: 10px 8px;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Sponsor marquee responsif */
+    #sponsor-marquee {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Rata tengah vertikal */
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0);
+}
+
+#sponsor-marquee img {
+  max-height: 100px;
+  height: auto;
+  padding: 10px;
+  background: #ffffff00;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+  .sponsor-logos img {
+  max-height: 80px;   /* batas tinggi maksimal */
+  max-width: 80px;   /* batas lebar maksimal */
+  width: auto;        /* biar rasio asli terjaga */
+  height: auto;       /* biar rasio asli terjaga */
+  padding: 10px;
+  background: #ff000000;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+ img {
+      max-width: 48%;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+  <nav class="nav container">
+    <img src="asset/Katar.png" alt="Logo Katar Kiri" class="nav-logo" />
+    <div class="nav-menu">
+      <a class="btn" href="#timeline">Timeline</a>
+      <a class="btn" href="#rundown">Rundown</a>
+      <a class="btn" href="#galaxy">Panitia</a>
+    </div>
+    <img src="asset/Adhigana prapti.png" alt="Logo Katar Kanan" class="nav-logo" />
+  </nav>
+</header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="container wrap">
+      <h1 class="title">Portal Adhigana Prapti<br> <span style="background:linear-gradient(90deg,var(--accent),var(--primary)); -webkit-background-clip:text; background-clip:text; color:transparent">Pentas Seni (6 Sept) & Jalan Sehat (7 Sept)</span></h1>
+      <p class="subtitle"><strong>Meriahkan Jalan Sehat Bersama Karang Taruna Adhigana Prapti</strong></p>
+      <div class="cta">
+  <a class="btn-primary" href="#timeline">Lihat Timeline</a>
+  <a class="btn-ghost" href="#galaxy">Buka Panitia Adhigana Prapti</a>
+    <a
+    class="btn-ghost"
+    href="https://wa.me/6289637938600"
+    target="_blank"
+    rel="noopener"
+  > Informasi Kupon Jalan Sehat
+  <a class="btn-primary" href="https://drive.google.com/drive/folders/1bMBf5SObEw-3hTAluXghDUKkgCnqNck-">Dokumentasi</a>
+  </a>
+</div>
+
+  </section>
+
+  <!-- Rundown Glow Cards -->
+  <section id="rundown" class="section container">
+    <h2>Rundown</h2>
+    <p class="lead">Rundown acara <strong>Pentas Seni</strong> & <strong>Jalan Sehat</strong>.</p>
+    <div style="display:flex; gap:10px; margin-bottom:12px">
+      <button class="btn-ghost" id="tabPentas">Pentas Seni</button>
+      <button class="btn-ghost" id="tabJalan">Jalan Sehat</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- Horizontal Timeline -->
+  <section id="timeline" class="section container">
+    <h2>Timeline</h2>
+    <p class="lead">Swipe / scroll ke samping.</p>
+    <div class="timeline-wrap">
+      <div class="timeline-rail"></div>
+      <div class="timeline" id="timelineRow"></div>
+    </div>
+  </section>
+
+  <!-- Panitia Galaxy -->
+  <!-- Ganti isi section Panitia Galaxy -->
+  <section id="galaxy" class="section container">
+    <h2>Panitia Adhigana Prapti</h2>
+    <p class="lead">Divisi panitia. Klik/tap untuk highlight detail.</p>
+    <div class="pj-grid" id="pjGrid"></div>
+    <div class="divisi-grid" id="divisiGrid"></div>
+  </section>
+
+  <!-- Sponsor Marquee -->
+  <section class="section container" style="margin-top:-30px;">
+    <h2 style="margin-bottom:10px">Sponsor</h2>
+    <div id="sponsor-marquee" style="overflow:hidden;position:relative;height:100px;">
+      <div id="sponsor-row" style="display:flex;gap:32px;position:absolute;white-space:nowrap;will-change:transform;">
+        <img src="asset/1. Warung Kopi Plastore.png" alt="Sponsor 1" style="height:90px;">
+        <img src="asset/2. Micomp.png" alt="Sponsor 2" style="height:90px;">
+        <img src="asset/3. Holy Meet Coffe Shop.png" alt="Sponsor 3" style="height:90px;">
+        <img src="asset/4. Vin.png" alt="Sponsor 4" style="height:90px;">
+        <img src="asset/5. Tweely.png" alt="Sponsor 5" style="height:90px;">
+        <img src="asset/6. Tweely.png" alt="Sponsor 6" style="height:90px;">
+        <img src="asset/7. Ferry Cell.png" alt="Sponsor 7" style="height:90px;">
+        <img src="asset/8. Zahra Cell.jpg" alt="Sponsor 8" style="height:90px;">
+        <img src="asset/9. LPM.jpg" alt="Sponsor 9" style="height:90px;">
+        <img src="asset/10. Karavin.png" alt="Sponsor 10" style="height:90px;">
+        <img src="asset/11. Mosco..jpg" alt="Sponsor 11" style="height:90px;">
+        <img src="asset/12. Toko HNR.jpg" alt="Sponsor 12" style="height:90px;">
+        <img src="asset/13. Mulya.jpg" alt="Sponsor 13" style="height:90px;">
+        <img src="asset/14. raihan.jpg" alt="Sponsor 14" style="height:90px;">
+        <img src="asset/15. undang.jpg" alt="Sponsor 15" style="height:90px;">
+        <img src="asset/16. dst.jpg" alt="Sponsor 16" style="height:90px;">
+        <img src="asset/17. anazam.jpg" alt="Sponsor 17" style="height:90px;">
+        <img src="asset/18. sajodo.png" alt="Sponsor 18" style="height:90px;">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+  <div class="footer-wrap">
+    <div class="footer-title">
+      Ikuti Media Social Kami✨
+    </div>
+    <div class="footer-social">
+      <button class="footer-btn soft" onclick="window.open('mailto:adhigana.prapti04@email.com','_blank')">
+        <img src="asset/Email png.png" alt="Email" class="footer-icon" />
+        Email
+      </button>
+      <button class="footer-btn soft" onclick="window.open('https://tiktok.com/@adhigana.prapti','_blank')">
+        <img src="asset/Tiktok.webp" alt="TikTok" class="footer-icon" />
+        TikTok
+      </button>
+      <button class="footer-btn soft" onclick="window.open('https://instagram.com/adhigana.prapti','_blank')">
+        <img src="asset/Instagram.webp" alt="Instagram" class="footer-icon" />
+        Instagram
+      </button>
+   <a href="#" class="scroll-to-top" id="scrollTopBtn">
+  <i class="fas fa-angle-up"></i>
+</a>
+    </div>
+    <div class="footer-note">
+      Copyright © 2025 Adhigana Prapti. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+<style>
+.footer-icon {
+  width: 22px; height: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px var(--accent));
+}
+@media (max-width: 600px) {
+  .footer-icon { width: 18px; height: 18px; }
+}
+
+.scroll-to-top {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: #7C3AED; /* biru khas diskominfo */
+  color: #fff;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 40px;
+  font-size: 20px;
+  z-index: 999;
+}
+
+.scroll-to-top:hover {
+  background: #7C3AED; /* biru lebih gelap saat hover */
+  color: #fff;
+  box-shadow: 0 0 12px #7C3AED; /* glow ungu */
+}
+</style>
+
+  <script>
+    // ======================
+    //        DATA AREA
+    // ======================
+    const DATA = {
+      rundown: {
+        pentas: [
+          { time: "18.00-18.30", title: "Kumpul Panitia, Persiapan & Shalat", desc: "Divisi Koordinator Lapangan", tag: "Sirnagalih Tengah" },
+          { time: "18.30-19.00", title: "Breafing & Maintence", desc: "Divisi Acara.", tag: "Panggung" },
+          { time: "19.00-19-30", title: "Follow Up Peserta Kreasi Seni", desc: "Divisi Acara", tag: "Panggung" },
+          { time: "19.30-19.40", title: "Opening & Ceremony", desc: "Divisi Publikasi Dokumentasi & Divisi Acara.", tag: "Panggung" },
+          { time: "19.40.23.00", title: "Performa Pentas Seni", desc: "MC.", tag: "Panggung" },
+          { time: "23.00", title: "Penutup", desc: "MC.", tag: "Panggung" },
+        ],
+        jalan: [
+          { time: "06.00-06.30", title: "Breafing", desc: "Divisi Acara.", tag: "Masjid Al hatami" },
+          { time: "06.30-07.00", title: "Persiapan Jalan Santai", desc: "Koordinasi Lapangan.", tag: "Sirnagalih Tengah" },
+          { time: "07.00-07.10", title: "Pembukaan & Peresmian Jalan Santai", desc: "Divisi Acara.", tag: "Sirnagalih Tengah" },
+          { time: "07.10-09.00", title: "Jalan Santai", desc: "Divisi Keamanan & Divisi Koordinasi Lapangan.", tag: "Rute Jalan Santai" },
+          { time: "09.00-11.30", title: "Pembagian Hadiah", desc: "MC.", tag: "Panggung" },
+          { time: "11.30-12.30", title: "ISOMA", desc: "Panitia.", tag: "Rumah Masing-Masing" },
+          { time: "12.30-15.00", title: "Pembagian Hadiah", desc: "MC.", tag: "Panggung" }
+        ]
+      },
+      timeline: [
+        { when: "6 September", title: "Breafing", desc: "Masjid Al Hatami", status: "upnext" },
+        { when: "6 September 19:00-19:20", title: "Opening & Sambutan", desc: "Panggung", status: "upnext" },
+        { when: "6 September 19:20-22:30", title: "Performa Pentas Seni", desc: "Panggung", status: "upnext" },
+        { when: "6 September 22:30-23:00", title: "Penutup", desc: "Panggung", status: "upnext" },
+        { when: "7 September 06:00-06:30", title: "Breafing", desc: "Panggung", status: "upnext" },
+        { when: "7 September 06:30-07:00", title: "Persiapan Jalan Santai", desc: "Sirnagalih Tengah", status: "upnext" },
+        { when: "7 September 07:00-07.10", title: "Pembuka & Peresmian Jalan Santai", desc: "Sirnagalih Tengah", status: "upnext" }
+      ],
+      galaxy: {
+        pelindung: [
+          { jabatan: "Pelindung", nama: "Kelurahan Sirnagalih, Kecamatan Indihiang & Polsek Indihiang" }
+        ],
+        pembina: [
+          { jabatan: "Pembina", nama: "Sidiq Aminullah S.Pd & Yayat Ruhiyat" }
+        ],
+        penanggungJawab: [
+          { jabatan: "Ketua RW", nama: "Drs. Ace Haeruman" },
+          { jabatan: "Ketua Umum Karang Taruna", nama: "M. Daffa Saeful Faiz" },
+          { jabatan: "Sekretaris", nama: "Yasna Nur Azka Zakiyah" },
+          { jabatan: "Bendahara", nama: "Putri Nur Apriani" }
+        ],
+        pelaksana: [
+          { jabatan: "Ketua Pelaksana", nama: "Rafi Kenny Akhdan" },
+          { jabatan: "Sekretaris", nama: "Kaysa Hasnah Mumtaaza" },
+          { jabatan: "Bendahara", nama: "Naya Salsabila" }
+        ],
+        divisions: [
+          { name: "Divisi Acara", koordinator: "M. Ziddan Ziyadul Haq", anggota: ["Gema Darma Wijana, NayaRhicelle Apriliana, Zulva Hamidah, Mutia Zahran, Robby Muharram & Arfian Najmi"] },
+          { name: "Divisi Keamanan", koordinator: "Ardiansyah Pramadani", anggota: ["Rayhan Nur Pajri & M. Alfath Dwi Putra Hidayat"] },
+          { name: "Divisi Humas", koordinator: "Almas Dara Saputri Wiwaha", anggota: ["Alvin, Arum, Irham, Jibril Bagus Sujiwpuput, Agisna Maulida Noer & Vina Siti Aminah"] },
+          { name: "Divisi Dokumentasi", koordinator: "Panji Jatmika", anggota: ["Fachri Akbar"] },
+          { name: "Divisi Deklog", koordinator: "M. Abdul Azis", anggota: ["Danil Mauluda, Ropi Adiabdilah, Fabin Alfarizi Rizal Riyansah, Azril Ramadani, Bani Ramadhani, Romi Zayyinul Aripin, Sultan, Irfan Naufal Amrulloh, M. Huda Kasya Islami, Arya Maulana & Ari Pratama Putra"] },
+          { name: "Divisi Koorlap", koordinator: "Muhammad Faiq Ahsan", anggota: ["Fahmi Maulana, Daffa Yusuf Afandy, & Raihan Muzhafar Yusuf"] },
+          { name: "Divisi Konsumsi", koordinator: "Agnia Ilma Triana Putri Hidayat", anggota: ["Alya Amiatussadiyah, Riska Maulida Fitri, Windi Meliana, Raifa Putri Ramadhani, Aurel Pricila Ananta & Zahran Saputra Wiwaha"] },
+          { name: "Divisi Kebersihan", koordinator: "Rama Pratama Adila", anggota: ["Dinda Aulia, April Amelia Putri & Arfiq"] }
+        ]
+      }
+    };
+
+    /** UTIL **/
+    const el = sel => document.querySelector(sel);
+    const make = (tag, props={}) => Object.assign(document.createElement(tag), props);
+
+    // Render Rundown Glow Cards
+    const cardsEl = el('#cards');
+    const renderRundown = (mode='pentas') => {
+      cardsEl.innerHTML = '';
+      const list = DATA.rundown[mode];
+      list.forEach(item => {
+        const card = make('div', { className:'card' });
+        const time = make('div', { className:'mono', innerText:item.time });
+        const title = make('div', { className:'t-title', innerText:item.title });
+        const desc = make('div', { className:'t-desc', innerText:item.desc });
+        const badge = make('span', { className:'badge', innerText:item.tag });
+        card.append(time,title,desc);
+        const tagWrap = make('div', { className:'t-tag' });
+        tagWrap.append(badge);
+        card.append(tagWrap);
+        cardsEl.append(card);
+      })
+    }
+    el('#tabPentas').addEventListener('click', () => renderRundown('pentas'))
+    el('#tabJalan').addEventListener('click', () => renderRundown('jalan'))
+    renderRundown('pentas');
+
+    // Render Horizontal Timeline
+    const row = el('#timelineRow');
+    DATA.timeline.forEach(t => {
+      const item = make('div', { className:'t-item' });
+      const dot = make('div', { className:'t-dot' });
+      const when = make('div', { className:'t-time mono', innerText: t.when });
+      const title = make('div', { className:'t-title', innerText: t.title });
+      const desc = make('div', { className:'t-desc', innerText: t.desc });
+
+      const tag = make('span');
+      if(t.status === 'live'){
+        tag.className = 'badge'; tag.style.background='rgba(34,197,94,.18)'; tag.style.boxShadow='0 0 20px rgba(34,197,94,.4)'; tag.innerText='LIVE';
+      }else if(t.status === 'upnext'){
+        tag.className = 'badge'; tag.style.background='rgba(245,158,11,.18)'; tag.style.boxShadow='0 0 20px rgba(245,158,11,.4)'; tag.innerText='UP NEXT';
+      }
+
+      item.append(dot, when, title, desc);
+      if(t.status) {
+        const wrap = make('div', { className:'t-tag' });
+        wrap.append(tag); item.append(wrap);
+      }
+      row.append(item);
+    })
+
+    /**
+     * Render Panitia Galaxy
+     */
+    const galaxyEl = el('.galaxy');
+    const tooltip = el('#tooltip');
+
+    // Hapus render orbit dan planet di Panitia Galaxy
+    // (hapus atau komen bagian ini)
+    // DATA.galaxy.divisions.forEach(d => { ...orbit... });
+    // DATA.galaxy.divisions.forEach(d => { ...planet... });
+
+    // Render Panitia Galaxy sebagai grid badge glow
+    const pjGrid = document.getElementById('pjGrid');
+pjGrid.innerHTML = '';
+
+// Pelindung
+DATA.galaxy.pelindung.forEach(pj => {
+  const card = make('div', { className: 'pj-card' });
+  card.innerHTML = `<div class="pj-title">${pj.jabatan}</div><div class="pj-name">${pj.nama}</div>`;
+  pjGrid.appendChild(card);
+});
+
+// Pembina
+DATA.galaxy.pembina.forEach(pj => {
+  const card = make('div', { className: 'pj-card' });
+  card.innerHTML = `<div class="pj-title">${pj.jabatan}</div><div class="pj-name">${pj.nama}</div>`;
+  pjGrid.appendChild(card);
+});
+
+// Penanggung Jawab
+DATA.galaxy.penanggungJawab.forEach(pj => {
+  const card = make('div', { className: 'pj-card' });
+  card.innerHTML = `<div class="pj-title">${pj.jabatan}</div><div class="pj-name">${pj.nama}</div>`;
+  pjGrid.appendChild(card);
+});
+
+// Ketua Pelaksana, Sekretaris, Bendahara
+DATA.galaxy.pelaksana.forEach(pj => {
+  const card = make('div', { className: 'pj-card' });
+  card.innerHTML = `<div class="pj-title">${pj.jabatan}</div><div class="pj-name">${pj.nama}</div>`;
+  pjGrid.appendChild(card);
+});
+
+// Divisi
+const divisiGrid = document.getElementById('divisiGrid');
+divisiGrid.innerHTML = '';
+DATA.galaxy.divisions.forEach(div => {
+  const card = make('div', { className: 'divisi-card', tabIndex: 0 });
+  const title = make('div', { className: 'divisi-title', innerText: div.name });
+  const koor = make('div', { className: 'divisi-desc', innerText: 'Koordinator: ' + div.koordinator });
+  const anggota = make('div', { className: 'divisi-anggota', innerText: 'Anggota: ' + div.anggota.join(', ') });
+  card.append(title, koor, anggota);
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.divisi-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  });
+  divisiGrid.appendChild(card);
+});
+
+
+    const sponsorRow = document.getElementById('sponsor-row');
+
+// Duplikat isi sponsor agar looping mulus
+sponsorRow.innerHTML += sponsorRow.innerHTML;
+
+let offset = 0;
+function animateSponsor() {
+  offset -= 1;
+  // scrollWidth dibagi dua karena isinya diduplikat
+  if (Math.abs(offset) > sponsorRow.scrollWidth / 2) offset = 0;
+  sponsorRow.style.transform = `translateX(${offset}px)`;
+  requestAnimationFrame(animateSponsor);
+}
+animateSponsor();
+
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const target = document.querySelector(id);
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+      })
+    })
+
+    // Auto snap to start of timeline
+    row.scrollTo({ left: 0, behavior: 'smooth' });
+
+     window.onscroll = function() {
+    let btn = document.getElementById("scrollTopBtn");
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      btn.style.display = "block";
+    } else {
+      btn.style.display = "none";
+    }
+  };
+
+  const scrollBtn = document.getElementById("scrollTopBtn");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 200) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  });
+
+  scrollBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
